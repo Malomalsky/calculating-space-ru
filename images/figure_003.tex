@@ -1,0 +1,11 @@
+% Обратная связь от двух младших разрядов на рис. 3.
+\begin{tikzpicture}[x=1mm,y=1mm,font=\small,draw=bookink,semithick,>=Stealth]
+  \draw (0,0) rectangle (22,21);
+  \foreach \x/\bit in {11/1,17/0}
+    \draw[->] (\x,28) node[above] {$E_{\bit}$} -- (\x,21);
+  \foreach \x/\bit in {5/2,11/1,17/0}
+    \draw[->] (\x,0) -- (\x,-13) node[below] {$A_{\bit}$};
+  \draw[->,preaction={draw=white,line width=2.5pt}] (11,-8) -| (32,9) -- (22,9);
+  \draw[->] (17,-4) -| (27,4) -- (22,4);
+  \fill[bookink] (11,-8) circle (.65mm) (17,-4) circle (.65mm);
+\end{tikzpicture}
