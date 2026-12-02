@@ -1,0 +1,5 @@
+\begin{tikzpicture}[x=1mm,y=1mm,baseline=(current bounding box.center)]
+  \draw[bookink,thick] (0,0) -- (13,0) -- (13,6) -- (20,6) -- (20,12) -- (39,12);
+  \foreach \y/\value in {0/-,6/0,12/+}
+    \node[anchor=east] at (-2,\y) {$\value$};
+\end{tikzpicture}

@@ -1,0 +1,17 @@
+% Гибридная система. E и A — исходные обозначения входов и выходов.
+\begin{tikzpicture}[x=1mm,y=1mm,>=Stealth,font=\small,
+    device/.style={draw=bookink,semithick,minimum width=30mm,align=center},
+    wire/.style={draw=bookink,semithick,->}]
+  \node[device,minimum height=29mm] (analog) at (-40,0) {Аналоговая\\машина};
+  \node[device,minimum height=29mm] (digital) at (40,0) {Цифровая\\машина};
+  \node[device,minimum height=10mm] (adc) at (0,8) {АЦП};
+  \node[device,minimum height=10mm] (dac) at (0,-8) {ЦАП};
+  \draw[wire] (analog.east |- adc) -- (adc);
+  \draw[wire] (adc) -- (digital.west |- adc);
+  \draw[wire] (digital.west |- dac) -- (dac);
+  \draw[wire] (dac) -- (analog.east |- dac);
+  \draw[wire] (-66,8) node[above] {$E$} -- (analog.west |- adc);
+  \draw[wire] (66,8) node[above] {$E$} -- (digital.east |- adc);
+  \draw[wire] (analog.west |- dac) -- (-66,-8) node[above] {$A$};
+  \draw[wire] (digital.east |- dac) -- (66,-8) node[above] {$A$};
+\end{tikzpicture}

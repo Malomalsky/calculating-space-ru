@@ -1,0 +1,25 @@
+% Связи на рис. 1 по исходному рисунку page_005_img_01.png.
+\begin{tikzpicture}[x=1mm,y=1mm,font=\small,>=Stealth,
+    box/.style={draw=bookink,rounded corners=2pt,align=center,inner sep=4pt,fill=white},
+    note/.style={font=\footnotesize,align=center,fill=white,inner sep=2pt},
+    line/.style={draw=bookink,semithick}]
+  \node[box] (math) at (-40,69) {Математики};
+  \node[box] (phys) at (40,69) {Физики};
+  \draw[line,<->] (math) -- node[note]{Тесное сотрудничество} (phys);
+  \draw[line,rounded corners=4pt] (-38,16) rectangle (38,54);
+  \node[align=center] (sys) at (-21,44) {Математические\\системы};
+  \node[align=center] (mod) at (21,44) {Физические\\модели};
+  \node (num) at (0,24) {Численный расчёт};
+  \draw[line,->] (math.south) -- (-26,54);
+  \draw[line,->] (phys.south) -- (26,54);
+  \draw[line,->] (sys) -- (mod);
+  \draw[line,->] (sys.south) -- (num.north west);
+  \draw[line,<->] (mod.south) -- (num.north east);
+  \node[box] (data) at (0,-2) {Специалисты по обработке данных\\и теории автоматов};
+  \draw[line,->] (0,16) -- (data);
+  \draw[line,->] (data.north east) -- (42,7) |- (38,24);
+  \draw[line,<->] (math.west) -| (-62,34) |- (data.west);
+  \draw[line,<->] (phys.east) -| (62,34) |- (data.east);
+  \node[note,text width=31mm] at (-62,36) {Плодотворное\\взаимодействие};
+  \node[note,text width=30mm] at (62,36) {Взаимодействие с большим потенциалом развития};
+\end{tikzpicture}

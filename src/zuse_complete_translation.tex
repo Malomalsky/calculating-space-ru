@@ -1,7 +1,7 @@
 % Полный перевод книги Конрада Цузе "Вычисляющее пространство"
 % Rechnender Raum (1969) на русский язык (неофициальный перевод энтузиастов, 2025)
 
-\documentclass[12pt,a4paper]{book}
+\documentclass[12pt,a4paper,openany]{book}
 \usepackage[utf8]{inputenc}
 \usepackage[T2A]{fontenc}
 \usepackage[russian]{babel}
@@ -11,59 +11,103 @@
 \DeclareUnicodeCharacter{03C0}{$\pi$}
 \usepackage{amsmath}
 \usepackage{amssymb}
+\usepackage{microtype}
 \usepackage{graphicx}
 \graphicspath{{../}}
-\usepackage{wrapfig}
-\usepackage{hyperref}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{edition-layout}
+\usepackage{tabularx}
 \usepackage{cite}
 \usepackage{float}
 \usepackage[section]{placeins}
 \usepackage{geometry}
-\geometry{
-    left=3cm,
-    right=2cm,
-    top=2.5cm,
-    bottom=2.5cm
-}
+\counterwithout{figure}{chapter}
+\usepackage{hyperref}
+% В оригинале часть иллюстраций имеет только номер, в том числе в парных таблицах.
+\newcommand{\figurenumber}[1]{\refstepcounter{figure}\label{fig:#1}{\small\sffamily\bfseries\color{bookink}\figurename~\thefigure}}
+\captionsetup{font=small,labelfont={bf,sf,color=bookink},labelsep=space,
+  justification=centering,skip=5pt}
+% Два самостоятельных рисунка для сопоставления, каждый со своим номером.
+\newcommand{\figurepanel}[4][.475\linewidth]{%
+  \begin{minipage}[t]{#1}
+    \centering\raisebox{\depth}{\ignorespaces#3\unskip}\par\caption{#4}\label{fig:#2}
+  \end{minipage}}
+\newcommand{\panelimage}[1]{\includegraphics[width=\linewidth,height=52mm,keepaspectratio]{#1}}
+\setcounter{topnumber}{3}
+\renewcommand{\topfraction}{.86}
+\renewcommand{\textfraction}{.12}
+\setlength{\textfloatsep}{14pt plus 3pt minus 3pt}
+% На полосах с иллюстрациями интервал между соседними схемами остаётся постоянным.
+\makeatletter
+\setlength{\@fpsep}{18pt}
+\makeatother
+\raggedbottom
+
+\titleformat{\chapter}[display]
+  {\normalfont\bfseries\color{bookink}}{\sffamily\small\chaptertitlename~\thechapter}
+  {5pt}{\LARGE}
+\titlespacing*{\chapter}{0pt}{4pt}{19pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE,RO]{\small\sffamily\thepage}
+\fancyhead[RE]{\footnotesize\sffamily\color{bookink}\nouppercase{\leftmark}}
+\fancyhead[LO]{\footnotesize\sffamily\color{bookink}\nouppercase{\rightmark}}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{#1}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\enspace #1}}
+\setlength{\emergencystretch}{2em}
+\geometry{inner=27mm,outer=23mm,top=25mm,bottom=25mm,headheight=16pt,headsep=6mm}
+\fancyheadoffset{0pt}
 
 % Настройки для корректной работы с русским языком
 \selectlanguage{russian}
 
-% Отключаем автоматическую генерацию гиперссылок для содержания
 \hypersetup{
-    colorlinks=true,
-    linkcolor=black,
-    filecolor=black,
-    urlcolor=black,
-    citecolor=black
+  colorlinks=true,linkcolor=bookink,urlcolor=bookink,citecolor=bookink,
+  pdftitle={Вычисляющее пространство},pdfauthor={Конрад Цузе},
+  pdfsubject={Русский перевод книги Rechnender Raum}
 }
 
-\title{{\Huge\textbf{ВЫЧИСЛЯЮЩЕЕ ПРОСТРАНСТВО}}\\[0.5cm]
-{\Large (Rechnender Raum)}}
-\author{{\Large Конрад Цузе}\\[0.5cm]
-{\small Перевод на русский язык (энтузиасты, 2025)}}
-\date{1969}
-
 \begin{document}
-
-\maketitle
+\begin{titlepage}
+\raggedright
+{\Large\sffamily Конрад Цузе\par}
+\vspace{6mm}
+{\fontsize{37}{41}\selectfont\bfseries\color{bookink}Вычисляющее\\пространство\par}
+\vspace{2mm}
+{\Large\itshape Rechnender Raum\par}
+\vfill
+\hfill\begin{minipage}{.67\linewidth}
+  \includegraphics[width=\linewidth]{images/page_001_img_01.png}\par
+  \raggedleft\footnotesize Картина Конрада Цузе, псевдоним \textit{Kuno See}
+\end{minipage}\par
+\vfill
+{\color{bookink}\hrule height .6pt}
+\vspace{3mm}
+{\small\sffamily Немецкое издание, 1969\hfill Любительский перевод на русский, 2025\par}
+\end{titlepage}
 
 \tableofcontents
 
 % Предисловие переводчика
 \chapter*{Предисловие к русскому изданию}
+\markboth{Предисловие к русскому изданию}{Предисловие к русскому изданию}
 \addcontentsline{toc}{chapter}{Предисловие к русскому изданию}
 
-Данный перевод фундаментального труда Конрада Цузе «Rechnender Raum» (1969) представляет русскоязычному читателю одну из первых систематических попыток осмысления физической реальности через призму вычислительных процессов. Цузе, создатель первого программируемого компьютера, выдвинул революционную гипотезу: вселенная может быть понята как гигантский клеточный автомат, где фундаментальные законы физики возникают из простых вычислительных правил.
+Как выглядел бы закон природы, если бы для его действия требовалось лишь, чтобы соседние участки пространства передавали друг другу конечное число сигналов? Конрад Цузе подходит к этому вопросу как конструктор вычислительных машин. Он выбирает правило, шаг за шагом прослеживает его действие и проверяет, какие свойства волн и частиц удаётся воспроизвести. Граница между результатом расчёта и физической гипотезой существенна для его рассуждений.
 
-При переводе особое внимание уделялось точной передаче научных концепций, математических формул и структуры изложения, насколько это возможно при любительском переводе.
-
-Перевод на русский язык выполнен группой энтузиастов в 2025 году и не является официальным изданием.
+Русский перевод подготовлен энтузиастами в 2025 году по английскому переводу MIT (1970) немецкой книги \textit{Rechnender Raum} (1969). Послесловие Адриана Германа и Гектора Зенила взято из позднейшего английского переиздания. Авторские названия и принятые русские технические термины пояснены в глоссарии. Примечания русской редакции помечены отдельно.
 
 \clearpage
 
 % Основное содержание - включаем все переведённые страницы
-% Страницы 5-20
+% Посвящение и страницы 5-20
+\input{../chapters/translation_page_004.tex}
 \input{../chapters/translation_page_005.tex}
 \input{../chapters/translation_page_006.tex}
 \input{../chapters/translation_page_007.tex}
@@ -127,7 +171,7 @@
 \input{../chapters/translation_page_059.tex}
 \input{../chapters/translation_page_060.tex}
 
-% Страницы 61-69 (послесловие и заключительные разделы)
+% Страницы 61-69 (окончание заключения и послесловие)
 \input{../chapters/translation_page_061.tex}
 \input{../chapters/translation_page_062.tex}
 \input{../chapters/translation_page_063.tex}
@@ -140,27 +184,35 @@
 
 % Глоссарий терминов
 \chapter*{Глоссарий основных терминов}
+\markboth{Глоссарий}{Глоссарий}
 \addcontentsline{toc}{chapter}{Глоссарий основных терминов}
 
 \begin{description}
-\item[Cellular automaton] --- Клеточный автомат
-\item[Computing space] --- Вычисляющее пространство
-\item[Digital particles] --- Цифровые частицы
-\item[Automaton theory] --- Теория автоматов
-\item[Information processing] --- Обработка информации
-\item[Differential equations] --- Дифференциальные уравнения
-\item[Difference equations] --- Разностные уравнения
-\item[Digital physics] --- Цифровая физика
-\item[Plankalkül] --- Планкалкюль (первый язык программирования высокого уровня)
-\item[Universal computation] --- Универсальность вычисления
-\item[Digitalization] --- Дискретизация (термин оригинала: digitalization)
-\item[Hybrid system] --- Гибридная система
-\item[Field density] --- Плотность поля
-\item[Quantization] --- Квантование
-\item[Reversibility] --- Обратимость
-\item[Entropy] --- Энтропия
-\item[Determinism] --- Детерминизм
-\item[Causality] --- Причинность
+\item[Calculating Space] Вычисляющее пространство (нем. \textit{Rechnender Raum}).
+\item[Digital particle] Цифровая частица.
+\item[Yield form] Правило обновления состояния. Стрелка $\Rightarrow$ читается как «даёт».
+\item[Shifting volume] Объём переключений за заданное число тактов.
+\item[Automata theory] Теория автоматов.
+\item[Finite automaton] Конечный автомат.
+\item[Cellular automaton] Клеточный автомат.
+\item[Information processing] Обработка информации.
+\item[Block diagram] Структурная схема.
+\item[Difference equation] Разностное уравнение.
+\item[Differential equation] Дифференциальное уравнение.
+\item[Digitalization] Дискретизация в широком смысле, принятом у Цузе.
+\item[Quantization] Квантование по уровням.
+\item[Pressure pulse] Импульс давления.
+\item[Momentum] Импульс частицы (в английском переводе также \textit{pulse}).
+\item[Hybrid system] Гибридная система.
+\item[Field density] Плотность поля.
+\item[Field strength] Напряжённость поля.
+\item[Reversibility] Обратимость.
+\item[Entropy] Энтропия.
+\item[Determinism] Детерминизм.
+\item[Causality] Причинность.
+\item[Digital physics] Цифровая физика.
+\item[Universal computation] Универсальные вычисления.
+\item[Plankalkül] Название языка программирования Конрада Цузе.
 \end{description}
 
 % Библиография

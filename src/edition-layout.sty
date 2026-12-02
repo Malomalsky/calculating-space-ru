@@ -1,0 +1,8 @@
+\ProvidesPackage{edition-layout}[Russian edition typography]
+\RequirePackage{xcolor}
+\RequirePackage{titlesec}
+\widowpenalty=10000
+\clubpenalty=10000
+\definecolor{bookink}{HTML}{204653}
+\titleformat{\section}{\normalfont\large\bfseries\color{bookink}}{\thesection}{.65em}{}
+\titlespacing*{\section}{0pt}{15pt plus 3pt minus 2pt}{6pt}

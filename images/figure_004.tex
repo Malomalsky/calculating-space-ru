@@ -1,0 +1,14 @@
+% Обозначение L для единицы сохранено по оригиналу.
+{\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{c@{\hspace{1em}}cccc}
+\toprule
+& \multicolumn{4}{c}{Состояние $A$} \\
+\cmidrule(l){2-5}
+Вход $E$ & \texttt{00} & \texttt{0L} & \texttt{L0} & \texttt{LL} \\
+\midrule
+\texttt{00} & \texttt{000} & \texttt{00L} & \texttt{0L0} & \texttt{0LL} \\
+\texttt{0L} & \texttt{00L} & \texttt{0L0} & \texttt{0LL} & \texttt{L00} \\
+\texttt{L0} & \texttt{0L0} & \texttt{0LL} & \texttt{L00} & \texttt{L0L} \\
+\texttt{LL} & \texttt{0LL} & \texttt{L00} & \texttt{L0L} & \texttt{LL0} \\
+\bottomrule
+\end{tabular}}
